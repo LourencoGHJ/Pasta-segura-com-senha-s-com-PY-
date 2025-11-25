@@ -1,0 +1,37 @@
+Cofre Pasta Segura – Guia Rápido
+================================
+
+Requisitos
+----------
+- Windows 10+
+- Python 3.10+ instalado (verifica com `python --version`)
+- Internet para instalar dependências na primeira execução
+
+Primeira execução
+-----------------
+1. Faz duplo clique em `foldervault.py` (ou executa `python foldervault.py`).
+2. O script instala automaticamente a biblioteca necessária (`cryptography`).
+3. Se não existir configuração, serás guiado para definir a password mestre (texto visível apenas nesta fase).
+4. Depois da password criada, surge o menu principal.
+
+Menu principal
+--------------
+1. `Abrir pasta protegida` – pede a password, desencripta para uma pasta temporária e abre no Explorer. Quando terminares, fecha a janela e pressiona Enter para bloquear de novo.
+2. `Mudar password` – pede a password atual, mostra a nova password/confirmar em texto visível e re-encripta o cofre.
+3. `Selecionar nova pasta` – pede a password, cria um arquivo comprimido e encriptado da pasta indicada, pergunta se queres apagar o original.
+4. `Exportar cofre` – copia `vault.bin` (ficheiro encriptado) para outro local/dispositivo.
+5. `Sair` – fecha o programa.
+6. `Reset total` – pede password, exige escrever `sim tenho a certeza`, mostra barra de progresso, elimina todos os dados e volta ao ecrã de criação de password.
+
+Esqueci a password
+------------------
+1. Abre `Win + R`.
+2. Escreve `%LOCALAPPDATA%\FolderVault` e Enter (ativa “Itens ocultos” se necessário).
+3. Apaga **tudo** dentro dessa pasta (normalmente `vault.bin` e `vault_config.json`).
+4. Executa de novo o script para configurar uma password nova. **Atenção:** perdes o conteúdo encriptado se não souberes a password antiga.
+
+Dicas para alunos
+-----------------
+- Guardem a password mestre num gestor seguro; sem ela não há recuperação.
+- Para transportar o cofre, copiem `foldervault.py` + o ficheiro exportado (`vault.bin` ou o que nomearam) para o outro PC.
+- Não fechem a janela temporária aberta por “Abrir” enquanto tiverem ficheiros em uso, para evitar falhas ao apagar.
